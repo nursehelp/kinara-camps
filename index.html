@@ -811,7 +811,11 @@
         /* ---- countdowns + live prices ---- */
         function fmtCountdown(key) {
           var e = EVENTS[key], now = new Date(), diff = e.ebEnd - now;
-          if (diff <= 0) return "Early bird has ended — regular price applies.";
+          if (diff <= 0) {
+            return now <= new Date("2026-12-23T23:59:59+05:30")
+              ? "Bookings close 23 Dec — after that we can't promise a confirmed spot."
+              : "Bookings closed 23 Dec — enquire and we'll tell you honestly if we can still fit you in; confirmation isn't promised.";
+          }
           var days = Math.floor(diff / 86400000);
           var hrs = Math.floor((diff % 86400000) / 3600000);
           var mins = Math.floor((diff % 3600000) / 60000);
